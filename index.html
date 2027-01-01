@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zimmer frei – Ihre Gästewohnung in Gelsenkirchen</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        ocher: {
+                            light: '#e6be68',
+                            DEFAULT: '#dfb356',
+                            dark: '#d6a645',
+                            deep: '#9a701e',
+                        },
+                        cream: {
+                            DEFAULT: '#fdf9ef',
+                            soft: '#f6eed9',
+                        },
+                        brandgreen: {
+                            DEFAULT: '#56a846',
+                            dark: '#468d38',
+                        },
+                        ink: {
+                            DEFAULT: '#332718',
+                            soft: '#4d3d28',
+                            muted: '#705c40',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sanfter, ruhiger Gold-Ocker-Verlauf passend zum Flyer */
+        .bg-flyer {
+            background: linear-gradient(135deg, #e6be68 0%, #dfb356 50%, #d6a645 100%);
+        }
+
+        /* Gepunktete Trennlinien für die Preisliste */
+        .price-leader {
+            border-bottom: 2px dotted rgba(51, 39, 24, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased">
+
+    <!-- ==========================================================
+         1. HEADER / NAVIGATION (Sticky, 100% Breite)
+         ========================================================== -->
+    <header class="sticky top-0 z-50 w-full bg-flyer border-b border-ocher-deep/25 shadow-sm">
+        <div class="w-full px-5 sm:px-8 lg:px-14 py-3 flex items-center justify-between gap-4">
+
+            <!-- Logo als einzelnes <img>-Tag mit sauberem Fallback -->
+            <a href="#startseite" class="inline-flex items-center shrink-0 focus:outline-none" aria-label="Zimmer frei – Zur Startseite">
+                <img
+                    src="images/logo.png"
+                    alt="Zimmer frei – Ihre Gästewohnung in Gelsenkirchen"
+                    class="h-12 sm:h-14 w-auto object-contain rounded-lg"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+                <div style="display: none;" class="h-12 sm:h-14 px-4 rounded-xl bg-cream border-2 border-dashed border-ocher-deep/60 items-center gap-2.5 text-ink">
+                    <svg class="w-5 h-5 text-ocher-deep shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <span class="text-xs sm:text-sm font-semibold whitespace-nowrap">Logo: images/logo.png</span>
+                </div>
+            </a>
+
+            <!-- Desktop-Navigation -->
+            <nav class="hidden lg:flex items-center gap-2">
+                <a href="#startseite" class="px-4 py-2 rounded-full text-sm font-semibold text-ink hover:bg-cream/60 transition">Startseite</a>
+                <a href="#wohnung" class="px-4 py-2 rounded-full text-sm font-semibold text-ink hover:bg-cream/60 transition">Die Wohnung</a>
+                <a href="#preise" class="px-4 py-2 rounded-full text-sm font-semibold text-ink hover:bg-cream/60 transition">Preise</a>
+                <a href="#kontakt" class="px-4 py-2 rounded-full text-sm font-semibold text-white bg-brandgreen hover:bg-brandgreen-dark shadow-sm transition">Anfragen &amp; Buchung</a>
+                <a href="#umgebung" class="px-4 py-2 rounded-full text-sm font-semibold text-ink hover:bg-cream/60 transition">Umgebung</a>
+            </nav>
+
+            <!-- Mobiler Menü-Button -->
+            <button id="mobile-menu-btn" type="button" aria-label="Menü öffnen" class="lg:hidden p-2.5 rounded-xl bg-cream/80 text-ink hover:bg-cream transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobiles Menü -->
+        <nav id="mobile-menu" class="hidden lg:hidden w-full bg-cream border-t border-ocher-deep/20 px-5 py-3 flex flex-col gap-1 shadow-md">
+            <a href="#startseite" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-cream-soft">Startseite</a>
+            <a href="#wohnung" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-cream-soft">Die Wohnung</a>
+            <a href="#preise" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-cream-soft">Preise</a>
+            <a href="#kontakt" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-brandgreen hover:bg-brandgreen-dark text-center my-1">Anfragen &amp; Buchung</a>
+            <a href="#umgebung" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-ink hover:bg-cream-soft">Umgebung</a>
+        </nav>
+    </header>
+
+    <!-- ==========================================================
+         2. HERO-BEREICH (Startseite, 100% Breite)
+         ========================================================== -->
+    <section id="startseite" class="w-full bg-flyer border-b border-ocher-deep/20">
+        <div class="w-full px-5 sm:px-8 lg:px-14 py-10 md:py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+                <!-- Links: 4 saubere Foto-Platzhalter im 2x2-Raster -->
+                <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                    <!-- Hero 1 -->
+                    <div class="rounded-2xl overflow-hidden bg-cream border border-ocher-deep/25 shadow-sm aspect-[4/3]">
+                        <img
+                            src="images/hero-esszimmer.jpg"
+                            alt="Wohn- und Essbereich"
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div style="display: none;" class="w-full h-full flex-col items-center justify-center p-4 text-center bg-cream border-2 border-dashed border-ocher-dark/50 rounded-2xl">
+                            <svg class="w-8 h-8 text-ocher-deep mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span class="text-xs sm:text-sm font-bold text-ink">Wohn- &amp; Essbereich</span>
+                            <span class="text-[11px] font-mono text-ink-muted mt-0.5 break-all">images/hero-esszimmer.jpg</span>
+                        </div>
+                    </div>
+
+                    <!-- Hero 2 -->
+                    <div class="rounded-2xl overflow-hidden bg-cream border border-ocher-deep/25 shadow-sm aspect-[4/3]">
+                        <img
+                            src="images/hero-schlafzimmer1.jpg"
+                            alt="Schlafzimmer"
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div style="display: none;" class="w-full h-full flex-col items-center justify-center p-4 text-center bg-cream border-2 border-dashed border-ocher-dark/50 rounded-2xl">
+                            <svg class="w-8 h-8 text-ocher-deep mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span class="text-xs sm:text-sm font-bold text-ink">Schlafzimmer</span>
+                            <span class="text-[11px] font-mono text-ink-muted mt-0.5 break-all">images/hero-schlafzimmer1.jpg</span>
+                        </div>
+                    </div>
+
+                    <!-- Hero 3 -->
+                    <div class="rounded-2xl overflow-hidden bg-cream border border-ocher-deep/25 shadow-sm aspect-[4/3]">
+                        <img
+                            src="images/hero-kueche.jpg"
+                            alt="Küche"
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div style="display: none;" class="w-full h-full flex-col items-center justify-center p-4 text-center bg-cream border-2 border-dashed border-ocher-dark/50 rounded-2xl">
+                            <svg class="w-8 h-8 text-ocher-deep mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span class="text-xs sm:text-sm font-bold text-ink">Küche</span>
+                            <span class="text-[11px] font-mono text-ink-muted mt-0.5 break-all">images/hero-kueche.jpg</span>
+                        </div>
+                    </div>
+
+                    <!-- Hero 4 -->
+                    <div class="rounded-2xl overflow-hidden bg-cream border border-ocher-deep/25 shadow-sm aspect-[4/3]">
+                        <img
+                            src="images/hero-wohnzimmer.jpg"
+                            alt="Wohnzimmer"
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+                        <div style="display: none;" class="w-full h-full flex-col items-center justify-center p-4 text-center bg-cream border-2 border-dashed border-ocher-dark/50 rounded-2xl">
+                            <svg class="w-8 h-8 text-ocher-deep mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span class="text-xs sm:text-sm font-bold text-ink">Wohnzimmer</span>
+                            <span class="text-[11px] font-mono text-ink-muted mt-0.5 break-all">images/hero-wohnzimmer.jpg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rechts: Willkommenskarte -->
+                <div class="lg:col-span-6 bg-cream rounded-3xl p-6 sm:p-8 lg:p-10 shadow-lg border border-ocher-deep/20">
+                    <span class="inline-block bg-brandgreen text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+                        Gelsenkirchen-Resse
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
+                        Herzlich willkommen …
+                    </h1>
+                    <p class="text-lg font-bold text-ocher-deep mt-1 mb-4">
+                        in Ihrer Gästewohnung Zimmer frei in Gelsenkirchen-Resse!
+                    </p>
+                    <p class="text-ink-soft leading-relaxed text-sm sm:text-base mb-6">
+                        Verkehrsgünstig im nördlichen Ruhrgebiet gelegen, lassen sich von hier aus viele Ziele in kurzer Zeit erreichen. Der Gelsenkirchener Ortsteil Resse bietet Ihnen neben allen Einkaufsmöglichkeiten für den täglichen Bedarf eine von Feldern und Wald geprägte Umgebung – ideal, um sich nach einem anstrengenden Arbeitstag in der Natur zu erholen.
+                        <br><br>
+                        <strong class="text-ink">Wir freuen uns auf Ihren Besuch! Ihre Familie Zimmer</strong>
+                    </p>
+
+                    <!-- Kompakte Info-Punkte -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-5 border-t border-ocher/30 text-sm font-medium text-ink">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-brandgreen/15 text-brandgreen flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </span>
+                            <span>Maximalbelegung: 4 Personen (inkl. Kinder)</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-brandgreen/15 text-brandgreen flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+                            </span>
+                            <span>WLAN kostenfrei</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-brandgreen/15 text-brandgreen flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                            </span>
+                            <span>Nichtraucher-Wohnung</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-brandgreen/15 text-brandgreen flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            </span>
+                            <span>inkl. Bettwäsche &amp; Handtücher</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-brandgreen/15 text-brandgreen flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </span>
+                            <span>Anreise ab 15 Uhr / Abreise bis 11 Uhr</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg bg-brandgreen/15 text-brandgreen flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            </span>
+                            <span>Mindestaufenthalt: 3 Nächte (ab 2 Wochen Sonderpreise)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         3. BILDERGALERIE (id="wohnung", 100% Breite)
+         ========================================================== -->
+    <section id="wohnung" class="w-full bg-cream py-12 md:py-16 px-5 sm:px-8 lg:px-14 border-b border-ocher/25">
+        <div class="w-full mb-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Bildergalerie</h2>
+            <p class="text-ink-soft leading-relaxed mt-3 max-w-5xl text-sm sm:text-base">
+                Die hochwertig eingerichtete Gästewohnung liegt im zweiten Stock eines Mehrfamilienhauses. Sie verfügt über zwei separate Schlafzimmer mit jeweils zwei Betten sowie eine Küche mit Backofen, Mikrowelle, Kaffeemaschine und Geschirrspülmaschine. Das Bad ist mit einer Dusche ausgestattet, im Wohnzimmer können Sie beim Fernsehen entspannen oder das kostenfreie WLAN nutzen.
+            </p>
+        </div>
+
+        <!-- Sauberes 5-Spalten-Grid (Desktop) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+
+            <!-- 1. Bad -->
+            <article class="bg-white rounded-2xl p-3 border border-ocher/25 shadow-sm flex flex-col">
+                <div class="rounded-xl overflow-hidden bg-cream aspect-[4/3] w-full">
+                    <img
+                        src="images/bad.jpg"
+                        alt="Bad"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div style="display: none;" class="w-full h-full flex-col items-center justify-center p-3 text-center bg-cream border-2 border-dashed border-ocher-dark/45 rounded-xl">
+                        <svg class="w-7 h-7 text-ocher-deep mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span class="text-[11px] font-mono text-ink-muted">images/bad.jpg</span>
+                    </div>
+                </div>
+                <div class="pt-3 px-1 flex flex-col gap-1.5">
+                    <h3 class="font-bold text-ink text-sm">Bad</h3>
+                    <span class="inline-block self-start bg-brandgreen text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        den Alltag abwaschen
+                    </span>
+                </div>
+            </article>
+
+            <!-- 2. Schlafzimmer -->
+            <article class="bg-white rounded-2xl p-3 border border-ocher/25 shadow-sm flex flex-col">
+                <div class="rounded-xl overflow-hidden bg-cream aspect-[4/3] w-full">
+                    <img
+                        src="images/schlafzimmer-1.jpg"
+                        alt="Schlafzimmer"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div style="display: none;" class="w-full h-full flex-col items-center justify-center p-3 text-center bg-cream border-2 border-dashed border-ocher-dark/45 rounded-xl">
+                        <svg class="w-7 h-7 text-ocher-deep mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span class="text-[11px] font-mono text-ink-muted">images/schlafzimmer-1.jpg</span>
+                    </div>
+                </div>
+                <div class="pt-3 px-1 flex flex-col gap-1.5">
+                    <h3 class="font-bold text-ink text-sm">Schlafzimmer</h3>
+                    <span class="inline-block self-start bg-brandgreen text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        in Ruhe einschlafen
+                    </span>
+                </div>
+            </article>
+
+            <!-- 3. Zweites Schlafzimmer -->
+            <article class="bg-white rounded-2xl p-3 border border-ocher/25 shadow-sm flex flex-col">
+                <div class="rounded-xl overflow-hidden bg-cream aspect-[4/3] w-full">
+                    <img
+                        src="images/schlafzimmer-2.jpg"
+                        alt="Zweites Schlafzimmer"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div style="display: none;" class="w-full h-full flex-col items-center justify-center p-3 text-center bg-cream border-2 border-dashed border-ocher-dark/45 rounded-xl">
+                        <svg class="w-7 h-7 text-ocher-deep mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span class="text-[11px] font-mono text-ink-muted">images/schlafzimmer-2.jpg</span>
+                    </div>
+                </div>
+                <div class="pt-3 px-1 flex flex-col gap-1.5">
+                    <h3 class="font-bold text-ink text-sm">Zweites Schlafzimmer</h3>
+                    <span class="inline-block self-start bg-brandgreen text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        oben oder unten?
+                    </span>
+                </div>
+            </article>
+
+            <!-- 4. Küche -->
+            <article class="bg-white rounded-2xl p-3 border border-ocher/25 shadow-sm flex flex-col">
+                <div class="rounded-xl overflow-hidden bg-cream aspect-[4/3] w-full">
+                    <img
+                        src="images/kueche.jpg"
+                        alt="Küche"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div style="display: none;" class="w-full h-full flex-col items-center justify-center p-3 text-center bg-cream border-2 border-dashed border-ocher-dark/45 rounded-xl">
+                        <svg class="w-7 h-7 text-ocher-deep mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span class="text-[11px] font-mono text-ink-muted">images/kueche.jpg</span>
+                    </div>
+                </div>
+                <div class="pt-3 px-1 flex flex-col gap-1.5">
+                    <h3 class="font-bold text-ink text-sm">Küche</h3>
+                    <span class="inline-block self-start bg-brandgreen text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        lecker kochen und essen
+                    </span>
+                </div>
+            </article>
+
+            <!-- 5. Wohnbereich -->
+            <article class="bg-white rounded-2xl p-3 border border-ocher/25 shadow-sm flex flex-col sm:col-span-2 lg:col-span-1">
+                <div class="rounded-xl overflow-hidden bg-cream aspect-[4/3] w-full">
+                    <img
+                        src="images/wohnzimmer.jpg"
+                        alt="Wohnbereich"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div style="display: none;" class="w-full h-full flex-col items-center justify-center p-3 text-center bg-cream border-2 border-dashed border-ocher-dark/45 rounded-xl">
+                        <svg class="w-7 h-7 text-ocher-deep mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span class="text-[11px] font-mono text-ink-muted">images/wohnzimmer.jpg</span>
+                    </div>
+                </div>
+                <div class="pt-3 px-1 flex flex-col gap-1.5">
+                    <h3 class="font-bold text-ink text-sm">Wohnbereich</h3>
+                    <span class="inline-block self-start bg-brandgreen text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        gemütlich entspannen
+                    </span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         4. PREISE (id="preise", 100% Breite)
+         ========================================================== -->
+    <section id="preise" class="w-full bg-flyer py-12 md:py-16 px-5 sm:px-8 lg:px-14 border-b border-ocher-deep/20">
+        <div class="w-full bg-cream rounded-3xl p-6 sm:p-8 lg:p-10 shadow-lg border border-ocher-deep/20">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mb-6">Preise</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-4 text-base text-ink">
+                <div class="flex items-baseline gap-2">
+                    <span class="font-medium shrink-0">1–2 Erwachsene / Nacht</span>
+                    <span class="flex-1 price-leader"></span>
+                    <span class="font-extrabold shrink-0">60 €</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="font-medium shrink-0">3 Erwachsene / Nacht</span>
+                    <span class="flex-1 price-leader"></span>
+                    <span class="font-extrabold shrink-0">70 €</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="font-medium shrink-0">4 Erwachsene / Nacht</span>
+                    <span class="flex-1 price-leader"></span>
+                    <span class="font-extrabold shrink-0">80 €</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="font-medium shrink-0">Kinder bis 16 Jahre</span>
+                    <span class="flex-1 price-leader"></span>
+                    <span class="font-bold text-brandgreen shrink-0">kostenlos</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <span class="font-medium shrink-0">Endreinigung (einmalig)</span>
+                    <span class="flex-1 price-leader"></span>
+                    <span class="font-extrabold shrink-0">25 €</span>
+                </div>
+            </div>
+
+            <p class="mt-6 pt-5 border-t border-ocher/30 text-xs sm:text-sm text-ink-muted font-medium">
+                inkl. Bettwäsche &amp; Handtücher | Stand: 11/2018 | Maximalbelegung: 4 Personen | Mindestaufenthalt: 3 Nächte (ab zwei Wochen Aufenthalt gelten Sonderpreise)
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         5. ANFRAGEN & BUCHUNG (id="kontakt", KEIN FORMULAR!)
+         ========================================================== -->
+    <section id="kontakt" class="w-full bg-cream py-12 md:py-16 px-5 sm:px-8 lg:px-14 border-b border-ocher/25">
+        <div class="w-full mb-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Anfragen und Buchung</h2>
+            <p class="text-ink-soft mt-2 text-sm sm:text-base">
+                Diese Seite dient rein zur Information. Für Anfragen und Buchungen erreichen Sie uns direkt telefonisch oder per Post.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Karte 1: Adresse & Anfahrt -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-ocher/25 shadow-sm flex flex-col">
+                <div class="w-11 h-11 rounded-xl bg-brandgreen/15 text-brandgreen flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-3">Adresse &amp; Anfahrt</h3>
+                <p class="text-ink-soft text-sm sm:text-base leading-relaxed">
+                    <strong class="text-ink">Gästewohnung Zimmer frei</strong><br>
+                    Ewaldstraße 154<br>
+                    45892 Gelsenkirchen<br>
+                    <span class="text-ink-muted text-sm">(A2 Ausfahrt 7 – „Herten“)</span>
+                </p>
+                <div class="mt-auto pt-4">
+                    <span class="inline-block bg-cream-soft text-ink text-xs font-semibold px-3 py-1.5 rounded-lg border border-ocher/30">
+                        ferienwohnungen.de | Objekt 108031
+                    </span>
+                </div>
+            </div>
+
+            <!-- Karte 2: Kontakt -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-ocher/25 shadow-sm flex flex-col">
+                <div class="w-11 h-11 rounded-xl bg-brandgreen/15 text-brandgreen flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-3">Kontakt</h3>
+                <p class="text-ink-soft text-sm sm:text-base leading-relaxed">
+                    <strong class="text-ink">Familie Zimmer</strong><br>
+                    Telefon: <a href="tel:+49209783094" class="font-bold text-ink hover:text-brandgreen transition">+49 (0)209 783094</a><br>
+                    E-Mail: mzimmer(a)gelsennet.de
+                </p>
+            </div>
+
+            <!-- Karte 3: Bankverbindung -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-ocher/25 shadow-sm flex flex-col">
+                <div class="w-11 h-11 rounded-xl bg-brandgreen/15 text-brandgreen flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-bold text-ink mb-3">Bankverbindung</h3>
+                <div class="text-ink-soft text-sm sm:text-base leading-relaxed space-y-1">
+                    <p><span class="text-ink-muted text-xs uppercase font-bold tracking-wide block">Kontoinhaber</span> <strong class="text-ink">Michael Zimmer</strong></p>
+                    <p><span class="text-ink-muted text-xs uppercase font-bold tracking-wide block">IBAN</span> <span class="font-mono font-semibold text-ink break-all">DE73 5001 0517 5517 1759 39</span></p>
+                    <p><span class="text-ink-muted text-xs uppercase font-bold tracking-wide block">BIC</span> <span class="font-mono font-semibold text-ink">INGDDEFFXXX</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         6. UMGEBUNG & FREIZEIT (id="umgebung", 100% Breite)
+         ========================================================== -->
+    <section id="umgebung" class="w-full bg-cream-soft py-12 md:py-16 px-5 sm:px-8 lg:px-14">
+        <div class="w-full mb-8">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink">Umgebung &amp; Freizeit</h2>
+            <p class="text-ink-soft mt-2 text-sm sm:text-base">
+                Ziele, Gastronomie und wichtige Einrichtungen in der Nähe Ihrer Gästewohnung.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Links: Kategorien mit grünen Entfernungs-Badges -->
+            <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <!-- Unterhaltung -->
+                <div class="bg-white rounded-2xl p-5 border border-ocher/25 shadow-sm">
+                    <h3 class="font-bold text-ink text-base mb-3 pb-2 border-b border-ocher/25">Unterhaltung</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Tierpark ZOOM Erlebniswelt</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">5,5 km</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Kino Apollo Cinemas Multiplex</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">5,5 km</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Veltins-Arena Auf Schalke</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">6,5 km</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kultur -->
+                <div class="bg-white rounded-2xl p-5 border border-ocher/25 shadow-sm">
+                    <h3 class="font-bold text-ink text-base mb-3 pb-2 border-b border-ocher/25">Kultur</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Musiktheater im Revier</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">10,5 km</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Deutsches Bergbaumuseum Bochum</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">13,5 km</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Zeche Zollverein | UNESCO-Welterbe</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">14,5 km</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Erholung -->
+                <div class="bg-white rounded-2xl p-5 border border-ocher/25 shadow-sm">
+                    <h3 class="font-bold text-ink text-base mb-3 pb-2 border-b border-ocher/25">Erholung</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Golfplatz Haus Leythe</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">2,5 km</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Landschaftspark Hoheward</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">8,5 km</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Essen & Trinken -->
+                <div class="bg-white rounded-2xl p-5 border border-ocher/25 shadow-sm">
+                    <h3 class="font-bold text-ink text-base mb-3 pb-2 border-b border-ocher/25">Essen &amp; Trinken</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Restaurant Ariston, Ewaldstr. 126</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">200 m</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Supermarkt und Frühstück Rewe, Ewaldstraße 51</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">700 m</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Pizzeria Ristorante Latina</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">2 km</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Geist & Seele -->
+                <div class="bg-white rounded-2xl p-5 border border-ocher/25 shadow-sm">
+                    <h3 class="font-bold text-ink text-base mb-3 pb-2 border-b border-ocher/25">Geist &amp; Seele</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Neuapostolische Kirche, Ahornstraße 146</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">800 m</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Jehovas Zeugen Kongresssaal</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">4,5 km</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Ev.-freikirchliche Gemeinde</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">5 km</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Weiteres -->
+                <div class="bg-white rounded-2xl p-5 border border-ocher/25 shadow-sm">
+                    <h3 class="font-bold text-ink text-base mb-3 pb-2 border-b border-ocher/25">Weiteres</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Zentrale Feuer- und Rettungswache ZFRW2</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">4,5 km</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Krankenhaus &amp; Kinderklinik Bergmannsheil</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">5,5 km</span>
+                        </li>
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="text-ink-soft">Einkaufszentrum CentrO und Gasometer</span>
+                            <span class="bg-brandgreen text-white text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">30,5 km</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Rechts: Anfahrtsskizze -->
+            <div class="lg:col-span-4 bg-white rounded-3xl p-4 border border-ocher/25 shadow-sm">
+                <div class="rounded-2xl overflow-hidden bg-cream aspect-[4/3] w-full">
+                    <img
+                        src="images/anfahrt-karte.jpg"
+                        alt="Anfahrtsskizze zur Gästewohnung Zimmer frei"
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <div style="display: none;" class="w-full h-full flex-col items-center justify-center p-6 text-center bg-cream border-2 border-dashed border-ocher-dark/50 rounded-2xl">
+                        <svg class="w-10 h-10 text-ocher-deep mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                        <span class="font-bold text-ink text-sm">Anfahrtsskizze</span>
+                        <span class="text-xs font-mono text-ink-muted mt-1">images/anfahrt-karte.jpg</span>
+                        <span class="mt-3 inline-block bg-brandgreen/15 text-brandgreen-dark text-xs font-semibold px-3 py-1 rounded-full">
+                            A2 Ausfahrt 7 – „Herten“
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         7. FOOTER (100% Breite, dunkles Gold-Ocker)
+         ========================================================== -->
+    <footer class="w-full bg-ocher-dark border-t border-ocher-deep/30 py-5 px-5 sm:px-8 lg:px-14">
+        <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-sm font-semibold text-ink">
+            <button id="open-impressum-btn" type="button" class="underline underline-offset-4 hover:text-cream transition cursor-pointer">
+                Impressum
+            </button>
+            <p>© 2026 Zimmer frei – Gästewohnung in Gelsenkirchen</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================================
+         8. IMPRESSUM-MODAL
+         ========================================================== -->
+    <div id="impressum-modal" style="display: none;" class="fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="impressum-title">
+        <div class="bg-cream rounded-3xl border border-ocher-deep/30 shadow-2xl w-full max-w-xl max-h-[85vh] overflow-y-auto p-6 sm:p-8 text-ink">
+            <div class="flex items-center justify-between gap-4 mb-5">
+                <h2 id="impressum-title" class="text-2xl font-extrabold text-ink">Impressum</h2>
+                <button id="close-impressum-btn" type="button" aria-label="Impressum schließen" class="w-9 h-9 rounded-full bg-cream-soft hover:bg-ocher/30 flex items-center justify-center text-ink transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base text-ink-soft leading-relaxed">
+                <div>
+                    <h3 class="font-bold text-ink mb-1">Angaben gemäß § 5 TMG</h3>
+                    <p>
+                        Michael Zimmer<br>
+                        Gästewohnung Zimmer frei<br>
+                        Ewaldstraße 154<br>
+                        45892 Gelsenkirchen
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-ink mb-1">Kontakt</h3>
+                    <p>
+                        Telefon: <a href="tel:+49209783094" class="font-semibold text-ink hover:text-brandgreen">+49 (0)209 783094</a><br>
+                        E-Mail: <a class="font-semibold text-ink hover:text-brandgreen">mzimmer(a)gelsennet.de<br>
+                        <br>
+                    </p>
+                </div>
+            <div class="space-y-4 text-sm sm:text-base text-ink-soft leading-relaxed">
+                <div>
+                    <h3 class="font-bold text-ink mb-1">Programmiert von Elio Paeuser<br>
+                    elio.paeuser(a)web.de</h3>
+                    <p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-ocher/30 flex justify-end">
+                <button id="close-impressum-footer-btn" type="button" class="bg-brandgreen hover:bg-brandgreen-dark text-white font-semibold text-sm px-5 py-2.5 rounded-full shadow-sm transition cursor-pointer">
+                    Schließen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript für mobiles Menü & Impressum-Modal -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        const impressumModal = document.getElementById('impressum-modal');
+        const openImpressumBtn = document.getElementById('open-impressum-btn');
+        const closeImpressumBtn = document.getElementById('close-impressum-btn');
+        const closeImpressumFooterBtn = document.getElementById('close-impressum-footer-btn');
+
+        function openModal() {
+            if (impressumModal) impressumModal.style.display = 'flex';
+        }
+        function closeModal() {
+            if (impressumModal) impressumModal.style.display = 'none';
+        }
+
+        if (openImpressumBtn) openImpressumBtn.addEventListener('click', openModal);
+        if (closeImpressumBtn) closeImpressumBtn.addEventListener('click', closeModal);
+        if (closeImpressumFooterBtn) closeImpressumFooterBtn.addEventListener('click', closeModal);
+        if (impressumModal) {
+            impressumModal.addEventListener('click', (e) => {
+                if (e.target === impressumModal) closeModal();
+            });
+        }
+    </script>
+</body>
+</html>
